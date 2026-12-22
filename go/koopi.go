@@ -209,6 +209,7 @@ var blockedGoods = []string{
 	"smetana",
 	"smetanový",
 	"stolek",
+	"stolní lampa",
 	"stěna",
 	"svačinka",
 	"sýr",
