@@ -12,11 +12,10 @@ all:
 	@echo "macro: everything"
 
 clear:
-	@-find ./cache/ -type f -mmin +4000 -delete 2> /dev/null || true
-	@-find ./cache/ -type f -mmin +2000 2> /dev/null \
-		| shuf \
-		| head -n 100 \
-		| xargs -d '\n' -r rm -f || true
+	@find ./cache/ -type f -mmin +3880 -delete 2>/dev/null || true
+	@find ./cache/ -type f -mmin +2080 -print0 2>/dev/null \
+		| shuf -z -n 500 \
+		| xargs -0 -r rm -f
 
 build:
 	@echo "Building koopi ..."
@@ -73,7 +72,7 @@ cf:
 #	@cd export && git commit -m 'automatic update: $$(date)' || true
 #	@cd export && git push origin master
 
-everything: clear db img hashmap cf backup
+everything: clear build db img hashmap cf backup
 	@-git add -A
 	@-git commit -am 'automatic update'
 	@-git push origin master
